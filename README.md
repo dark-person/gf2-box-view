@@ -19,8 +19,14 @@ npm install
 npm run dev
 ```
 
-## Build and host
+## Build locally
 
 ```sh
 npm run build
 ```
+
+## Deploy to GitHub Pages
+
+This project uses Vite's relative asset base (`./`) and React Router's `HashRouter`, so it works from a GitHub Pages project URL such as `https://<owner>.github.io/<repository>/`.
+
+This project is already include an workflow file to deploy to github page.
