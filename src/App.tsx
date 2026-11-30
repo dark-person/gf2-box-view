@@ -104,10 +104,24 @@ function CollectionPage() {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-white/[0.07] bg-[#101318]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-7">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto grid max-w-[1600px] grid-cols-2 items-center gap-x-2 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-y-0 sm:px-7">
+          <Link
+            to="/"
+            className="col-span-2 text-left text-base font-semibold tracking-wide text-zinc-100 sm:col-span-1 sm:text-lg"
+            aria-label={ariaText.actions.home}>
+            {text.webpage.title}
+          </Link>
+
+          <div className="col-span-2 grid grid-cols-[1fr_auto_1fr] items-center sm:contents">
+            <div className="col-start-2 whitespace-nowrap justify-self-center rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-400 sm:col-start-2 sm:row-start-1">
+              <span className="font-semibold text-zinc-100">{ownedCount}</span>
+              <span className="mx-1.5 text-zinc-600">/</span>
+              {dolls.length} {text.labels.collected}
+            </div>
+
+            <div className="col-start-3 flex justify-self-end gap-2 sm:col-start-3 sm:row-start-1">
             <Button variant="secondary" onClick={shareCollection} aria-label={ariaText.actions.share}>
               {copied ? <Check size={16} /> : <Share2 size={16} />}
               <span className="hidden sm:inline">{copied ? text.labels.copied : text.labels.share}</span>
@@ -116,25 +130,12 @@ function CollectionPage() {
               <Save size={16} />
               <span className="hidden sm:inline">{text.labels.save}</span>
             </Button>
+            </div>
           </div>
-
-          <div className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-400">
-            <span className="font-semibold text-zinc-100">{ownedCount}</span>
-            <span className="mx-1.5 text-zinc-600">/</span>
-            {dolls.length} {text.labels.collected}
-          </div>
-
-          <Link to="/" className="flex items-center gap-2.5 text-right" aria-label={ariaText.actions.home}>
-            <span className="hidden text-right sm:block">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
-                {text.webpage.title}
-              </span>
-            </span>
-          </Link>
         </div>
       </header>
 
-      <section className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-7 sm:pt-11">
+      <section className="mx-auto w-full max-w-[1600px] flex-1 px-4 pb-12 pt-8 sm:px-7 sm:pt-11">
         {notice && <output className="mb-4 text-sm text-amber-200/90">{notice}</output>}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
@@ -152,6 +153,9 @@ function CollectionPage() {
           })}
         </div>
       </section>
+      <footer className="border-t border-white/[0.07] px-4 py-5 text-center text-xs text-zinc-500 sm:text-sm">
+        Created by dark-person@2026
+      </footer>
     </main>
   )
 }
