@@ -93,7 +93,7 @@ export function decodeCollection(value: string): Collection {
   const owned = dolls.map(() => false)
   for (const index of parsed.o as number[]) owned[index] = true
   return {
-    levels: [...parsed.l].map(Number),
+    levels: [...parsed.l].map((level, index) => (owned[index] ? Number(level) : 0)),
     owned,
   }
 }

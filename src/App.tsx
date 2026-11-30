@@ -1,4 +1,4 @@
-import { Check, Save, Share2, Users } from "lucide-react"
+import { Check, Save, Share2 } from "lucide-react"
 import { useMemo, useState } from "react"
 import { Link, Route, Routes, useSearchParams } from "react-router-dom"
 import {
@@ -66,10 +66,23 @@ function CollectionPage() {
    * @param patch - The ownership or level fields to change.
    */
   function updateDoll(index: number, patch: Partial<{ level: number; owned: boolean }>) {
-    setCollection((current) => ({
-      levels: current.levels.map((level, i) => (i === index && patch.level !== undefined ? patch.level : level)),
-      owned: current.owned.map((owned, i) => (i === index && patch.owned !== undefined ? patch.owned : owned)),
-    }))
+    setCollection((current) => {
+      const owned = current.owned.map((value, i) => (i === index && patch.owned !== undefined ? patch.owned : value))
+      return {
+        levels: current.levels.map((level, i) => {
+          if (i !== index) {
+            return level
+          }
+
+          if (!owned[i]) {
+            return 0
+          }
+
+          return patch.level ?? level
+        }),
+        owned,
+      }
+    })
     setNotice("")
   }
 
@@ -119,9 +132,6 @@ function CollectionPage() {
                 Collection tracker
               </span>
               <span className="block text-sm font-semibold tracking-wide text-zinc-100">DOLL INDEX</span>
-            </span>
-            <span className="grid h-9 w-9 place-items-center rounded-lg border border-amber-300/20 bg-amber-300/10 text-amber-300">
-              <Users size={18} />
             </span>
           </Link>
         </div>
@@ -186,37 +196,21 @@ function CollectionPage() {
                       size="control"
                       className="shrink-0 rounded-md"
                       aria-label={`Decrease ${doll.name} level`}
-                      disabled={level === 0}
+                      disabled={!owned || level === 0}
                       onClick={() => updateDoll(index, { level: level - 1 })}>
                       −
                     </Button>
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1 flex justify-between text-[9px] font-semibold uppercase tracking-[0.12em] text-zinc-500">
-                        <span>Level</span>
-                        <span className="tabular-nums text-zinc-300">
-                          {level}/{MAX_LEVEL}
-                        </span>
-                      </div>
-                      <meter
-                        className="flex h-1.5 gap-[3px]"
-                        aria-label={`${doll.name} level`}
-                        aria-valuemin={0}
-                        aria-valuemax={MAX_LEVEL}
-                        aria-valuenow={level}>
-                        {Array.from({ length: MAX_LEVEL }, (_, segment) => (
-                          <span
-                            key={segment}
-                            className={`flex-1 rounded-full ${segment < level ? "bg-amber-300" : "bg-white/10"}`}
-                          />
-                        ))}
-                      </meter>
+                    <div className="flex min-w-0 flex-1 items-center justify-center">
+                      <span className="text-sm tabular-nums text-zinc-300" aria-label={`${doll.name} level`}>
+                        {level}
+                      </span>
                     </div>
                     <Button
                       variant="ghost"
                       size="control"
                       className="shrink-0 rounded-md"
                       aria-label={`Increase ${doll.name} level`}
-                      disabled={level === MAX_LEVEL}
+                      disabled={!owned || level === MAX_LEVEL}
                       onClick={() => updateDoll(index, { level: level + 1 })}>
                       +
                     </Button>
