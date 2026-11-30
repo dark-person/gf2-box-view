@@ -1,10 +1,10 @@
 import { Check, Save, Share2 } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Link, Route, Routes, useSearchParams } from "react-router-dom"
 import { decodeCollection, dolls, emptyCollection, encodeCollection, STORAGE_KEY, type Collection } from "./collection"
 import { Button } from "./components/ui/button"
 import DollCard from "./DollCard"
-import { ariaText, text } from "./text"
+import { ariaText, getText, LANGUAGE_STORAGE_KEY, type Language } from "./text"
 
 /**
  * Decodes a collection from an encoded share-link parameter.
@@ -22,6 +22,22 @@ function readCollection(value: string | null): Collection | null {
 }
 
 /**
+ * Selects the saved locale, falling back to the browser's preferred language.
+ */
+function getInitialLanguage(): Language {
+  try {
+    const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    if (savedLanguage === "en" || savedLanguage === "zh") {
+      return savedLanguage
+    }
+  } catch {
+    // Use the browser language if preferences are unavailable.
+  }
+
+  return navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"
+}
+
+/**
  * Renders the collection tracker and owns its UI state and browser actions.
  *
  * Initial state is loaded from the share-link parameter first, then browser
@@ -30,6 +46,8 @@ function readCollection(value: string | null): Collection | null {
 function CollectionPage() {
   const [searchParams] = useSearchParams()
   const sharedState = searchParams.get("state")
+  const [language, setLanguage] = useState<Language>(getInitialLanguage)
+  const text = getText(language)
   const [initialState] = useState(() => {
     try {
       return {
@@ -50,6 +68,22 @@ function CollectionPage() {
   const [copied, setCopied] = useState(false)
 
   const ownedCount = useMemo(() => collection.owned.filter(Boolean).length, [collection.owned])
+
+  /*
+   * Keep browser metadata in sync with the active locale after render.
+   *
+   * This updates the tab title, document language for assistive technology,
+   * and description meta tag whenever the selected translation bundle changes.
+   */
+  useEffect(() => {
+    document.title = text.webpage.title
+    document.documentElement.lang = language === "zh" ? "zh-Hant" : "en"
+
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (description) {
+      description.content = text.webpage.description
+    }
+  }, [language, text])
 
   /**
    * Updates ownership and/or level for one doll without mutating current state.
@@ -103,6 +137,18 @@ function CollectionPage() {
     }
   }
 
+  /** Switches locales and persists the preference without changing collection state. */
+  function toggleLanguage() {
+    const nextLanguage = language === "en" ? "zh" : "en"
+    setLanguage(nextLanguage)
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage)
+      setNotice("")
+    } catch {
+      setNotice(getText(nextLanguage).messages.languagePreferenceUnavailable)
+    }
+  }
+
   return (
     <main className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-white/[0.07] bg-[#101318]/95 backdrop-blur-xl">
@@ -110,7 +156,7 @@ function CollectionPage() {
           <Link
             to="/"
             className="col-span-2 text-left text-base font-semibold tracking-wide text-zinc-100 sm:col-span-1 sm:text-lg"
-            aria-label={ariaText.actions.home}>
+            aria-label={ariaText[language].actions.home}>
             {text.webpage.title}
           </Link>
 
@@ -122,14 +168,17 @@ function CollectionPage() {
             </div>
 
             <div className="col-start-3 flex justify-self-end gap-2 sm:col-start-3 sm:row-start-1">
-            <Button variant="secondary" onClick={shareCollection} aria-label={ariaText.actions.share}>
-              {copied ? <Check size={16} /> : <Share2 size={16} />}
-              <span className="hidden sm:inline">{copied ? text.labels.copied : text.labels.share}</span>
-            </Button>
-            <Button variant="secondary" onClick={saveCollection} aria-label={ariaText.actions.save}>
-              <Save size={16} />
-              <span className="hidden sm:inline">{text.labels.save}</span>
-            </Button>
+              <Button variant="secondary" onClick={toggleLanguage} aria-label={ariaText[language].actions.language}>
+                {text.labels.language}
+              </Button>
+              <Button variant="secondary" onClick={shareCollection} aria-label={ariaText[language].actions.share}>
+                {copied ? <Check size={16} /> : <Share2 size={16} />}
+                <span className="hidden sm:inline">{copied ? text.labels.copied : text.labels.share}</span>
+              </Button>
+              <Button variant="secondary" onClick={saveCollection} aria-label={ariaText[language].actions.save}>
+                <Save size={16} />
+                <span className="hidden sm:inline">{text.labels.save}</span>
+              </Button>
             </div>
           </div>
         </div>
@@ -145,6 +194,7 @@ function CollectionPage() {
                 key={"doll-card-" + index}
                 index={index}
                 doll={doll}
+                language={language}
                 owned={collection.owned[index]}
                 level={collection.levels[index]}
                 updateDoll={updateDoll}
