@@ -1,16 +1,9 @@
 import { Check, Save, Share2 } from "lucide-react"
 import { useMemo, useState } from "react"
 import { Link, Route, Routes, useSearchParams } from "react-router-dom"
-import {
-  decodeCollection,
-  dolls,
-  emptyCollection,
-  encodeCollection,
-  MAX_LEVEL,
-  STORAGE_KEY,
-  type Collection,
-} from "./collection"
+import { decodeCollection, dolls, emptyCollection, encodeCollection, STORAGE_KEY, type Collection } from "./collection"
 import { Button } from "./components/ui/button"
+import DollCard from "./DollCard"
 
 /**
  * Decodes a collection from an encoded share-link parameter.
@@ -156,67 +149,15 @@ function CollectionPage() {
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
           {dolls.map((doll, index) => {
-            const owned = collection.owned[index]
-            const level = collection.levels[index]
             return (
-              <article
-                key={doll.name}
-                className={`group overflow-hidden rounded-xl border bg-[#171a20] transition-colors ${
-                  owned
-                    ? "border-white/[0.09] hover:border-amber-300/30"
-                    : "border-white/[0.05] hover:border-white/[0.14]"
-                }`}>
-                <div className="relative aspect-square overflow-hidden bg-[#20242c]">
-                  <img
-                    src={doll.image}
-                    alt={doll.name}
-                    loading="lazy"
-                    className={`h-full w-full object-cover transition duration-300 group-hover:scale-[1.03] ${
-                      owned ? "" : "grayscale opacity-35"
-                    }`}
-                  />
-                  <button
-                    type="button"
-                    className="absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"
-                    aria-label={`${owned ? "Mark" : "Add"} ${doll.name} as ${owned ? "not owned" : "owned"}`}
-                    aria-pressed={owned}
-                    onClick={() => updateDoll(index, { owned: !owned })}
-                  />
-                  {owned && (
-                    <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-[#101318]/75 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-amber-200 backdrop-blur">
-                      Owned
-                    </span>
-                  )}
-                </div>
-                <div className="px-2.5 pb-2.5 pt-2 sm:px-3">
-                  <h2 className="mb-2 truncate text-xs font-medium text-zinc-200 sm:text-sm">{doll.name}</h2>
-                  <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="ghost"
-                      size="control"
-                      className="shrink-0 rounded-md"
-                      aria-label={`Decrease ${doll.name} level`}
-                      disabled={!owned || level === 0}
-                      onClick={() => updateDoll(index, { level: level - 1 })}>
-                      −
-                    </Button>
-                    <div className="flex min-w-0 flex-1 items-center justify-center">
-                      <span className="text-sm tabular-nums text-zinc-300" aria-label={`${doll.name} level`}>
-                        {level}
-                      </span>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="control"
-                      className="shrink-0 rounded-md"
-                      aria-label={`Increase ${doll.name} level`}
-                      disabled={!owned || level === MAX_LEVEL}
-                      onClick={() => updateDoll(index, { level: level + 1 })}>
-                      +
-                    </Button>
-                  </div>
-                </div>
-              </article>
+              <DollCard
+                key={"doll-card-" + index}
+                index={index}
+                doll={doll}
+                owned={collection.owned[index]}
+                level={collection.levels[index]}
+                updateDoll={updateDoll}
+              />
             )
           })}
         </div>
