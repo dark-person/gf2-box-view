@@ -1,0 +1,86 @@
+/** Doll Metadata for management purpose. */
+type DollCatalogEntry = {
+  index: number
+  imagePath: string
+  name: string
+}
+
+const catalog: DollCatalogEntry[] = [
+  { index: 0, imagePath: "./dolls/Avatar_Agent.png", name: "Agent" },
+  { index: 1, imagePath: "./dolls/Avatar_Alva.png", name: "Alva" },
+  { index: 2, imagePath: "./dolls/Avatar_Andoris.png", name: "Andoris" },
+  { index: 3, imagePath: "./dolls/Avatar_Asteria.png", name: "Asteria" },
+  { index: 4, imagePath: "./dolls/Avatar_Balthilde.png", name: "Balthilde" },
+  { index: 5, imagePath: "./dolls/Avatar_Basti.png", name: "Basti" },
+  { index: 6, imagePath: "./dolls/Avatar_Biyoca.png", name: "Biyoca" },
+  { index: 7, imagePath: "./dolls/Avatar_Cecilia.png", name: "Cecilia" },
+  { index: 8, imagePath: "./dolls/Avatar_Centaureissi.png", name: "Centaureissi" },
+  { index: 9, imagePath: "./dolls/Avatar_Charolic.png", name: "Charolic" },
+  { index: 10, imagePath: "./dolls/Avatar_Cheeta.png", name: "Cheeta" },
+  { index: 11, imagePath: "./dolls/Avatar_Cheyanne.png", name: "Cheyanne" },
+  { index: 12, imagePath: "./dolls/Avatar_Clukay.png", name: "Clukay" },
+  { index: 13, imagePath: "./dolls/Avatar_Colphne.png", name: "Colphne" },
+  { index: 14, imagePath: "./dolls/Avatar_ColphneDoppelgaenger.png", name: "ColphneDoppelgaenger" },
+  { index: 15, imagePath: "./dolls/Avatar_Daiyan.png", name: "Daiyan" },
+  { index: 16, imagePath: "./dolls/Avatar_Destroyer.png", name: "Destroyer" },
+  { index: 17, imagePath: "./dolls/Avatar_Dusevnyj.png", name: "Dusevnyj" },
+  { index: 18, imagePath: "./dolls/Avatar_Eagletta.png", name: "Eagletta" },
+  { index: 19, imagePath: "./dolls/Avatar_Faelynn.png", name: "Faelynn" },
+  { index: 20, imagePath: "./dolls/Avatar_Faye.png", name: "Faye" },
+  { index: 21, imagePath: "./dolls/Avatar_Florence.png", name: "Florence" },
+  { index: 22, imagePath: "./dolls/Avatar_Groza.png", name: "Groza" },
+  { index: 23, imagePath: "./dolls/Avatar_Harpsy.png", name: "Harpsy" },
+  { index: 24, imagePath: "./dolls/Avatar_Helen.png", name: "Helen" },
+  { index: 25, imagePath: "./dolls/Avatar_Igla.png", name: "Igla" },
+  { index: 26, imagePath: "./dolls/Avatar_Jiangyu.png", name: "Jiangyu" },
+  { index: 27, imagePath: "./dolls/Avatar_Koleda.png", name: "Koleda" },
+  { index: 28, imagePath: "./dolls/Avatar_Ksenia.png", name: "Ksenia" },
+  { index: 29, imagePath: "./dolls/Avatar_Kuro.png", name: "Kuro" },
+  { index: 30, imagePath: "./dolls/Avatar_Lene.png", name: "Lene" },
+  { index: 31, imagePath: "./dolls/Avatar_Lenna.png", name: "Lenna" },
+  { index: 32, imagePath: "./dolls/Avatar_Leva.png", name: "Leva" },
+  { index: 33, imagePath: "./dolls/Avatar_Lewis.png", name: "Lewis" },
+  { index: 34, imagePath: "./dolls/Avatar_Lind.png", name: "Lind" },
+  { index: 35, imagePath: "./dolls/Avatar_Littara.png", name: "Littara" },
+  { index: 36, imagePath: "./dolls/Avatar_Liushih.png", name: "Liushih" },
+  { index: 37, imagePath: "./dolls/Avatar_Loreley.png", name: "Loreley" },
+  { index: 38, imagePath: "./dolls/Avatar_Lotta.png", name: "Lotta" },
+  { index: 39, imagePath: "./dolls/Avatar_Macqiato.png", name: "Macqiato" },
+  { index: 40, imagePath: "./dolls/Avatar_Mishty.png", name: "Mishty" },
+  { index: 41, imagePath: "./dolls/Avatar_Mityl.png", name: "Mityl" },
+  { index: 42, imagePath: "./dolls/Avatar_Mosinnagant.png", name: "Mosinnagant" },
+  { index: 43, imagePath: "./dolls/Avatar_Nagant.png", name: "Nagant" },
+  { index: 44, imagePath: "./dolls/Avatar_Nemesis.png", name: "Nemesis" },
+  { index: 45, imagePath: "./dolls/Avatar_NemesisGnosis.png", name: "NemesisGnosis" },
+  { index: 46, imagePath: "./dolls/Avatar_Nikketa.png", name: "Nikketa" },
+  { index: 47, imagePath: "./dolls/Avatar_OTs14.png", name: "OTs14" },
+  { index: 48, imagePath: "./dolls/Avatar_Papasha.png", name: "Papasha" },
+  { index: 49, imagePath: "./dolls/Avatar_Peri.png", name: "Peri" },
+  { index: 50, imagePath: "./dolls/Avatar_Peritya.png", name: "Peritya" },
+  { index: 51, imagePath: "./dolls/Avatar_Phaetusa.png", name: "Phaetusa" },
+  { index: 52, imagePath: "./dolls/Avatar_Qiongjiu.png", name: "Qiongjiu" },
+  { index: 53, imagePath: "./dolls/Avatar_Qiuhua.png", name: "Qiuhua" },
+  { index: 54, imagePath: "./dolls/Avatar_Robella.png", name: "Robella" },
+  { index: 55, imagePath: "./dolls/Avatar_Sabrina.png", name: "Sabrina" },
+  { index: 56, imagePath: "./dolls/Avatar_Sakura.png", name: "Sakura" },
+  { index: 57, imagePath: "./dolls/Avatar_Sextans.png", name: "Sextans" },
+  { index: 58, imagePath: "./dolls/Avatar_Sharkry.png", name: "Sharkry" },
+  { index: 59, imagePath: "./dolls/Avatar_Soppo.png", name: "Soppo" },
+  { index: 60, imagePath: "./dolls/Avatar_Springfield.png", name: "Springfield" },
+  { index: 61, imagePath: "./dolls/Avatar_Suomi.png", name: "Suomi" },
+  { index: 62, imagePath: "./dolls/Avatar_Tololo.png", name: "Tololo" },
+  { index: 63, imagePath: "./dolls/Avatar_Ullrid.png", name: "Ullrid" },
+  { index: 64, imagePath: "./dolls/Avatar_Vector.png", name: "Vector" },
+  { index: 65, imagePath: "./dolls/Avatar_Vepley.png", name: "Vepley" },
+  { index: 66, imagePath: "./dolls/Avatar_Voymastina.png", name: "Voymastina" },
+  { index: 67, imagePath: "./dolls/Avatar_Welrod.png", name: "Welrod" },
+  { index: 68, imagePath: "./dolls/Avatar_YooHee.png", name: "YooHee" },
+  { index: 69, imagePath: "./dolls/Avatar_Zhaohui.png", name: "Zhaohui" },
+]
+
+/** Display metadata for a doll discovered in the `/dolls` asset directory. */
+export type Doll = DollCatalogEntry & {
+  image: string
+}
+
+export const dollsCatalog: readonly DollCatalogEntry[] = [...catalog].sort((a, b) => a.index - b.index)

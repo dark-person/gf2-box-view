@@ -1,5 +1,6 @@
-import { MAX_LEVEL, type Doll } from "./collection"
+import { MAX_LEVEL } from "./collection"
 import { Button } from "./components/ui/button"
+import type { Doll } from "./dolls"
 import { ariaText, text } from "./text"
 
 type DollCardProps = {

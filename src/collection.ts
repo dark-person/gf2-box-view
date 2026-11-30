@@ -1,14 +1,10 @@
+import { dollsCatalog, type Doll } from "./dolls"
+
 /** Maximum selectable level for a doll. */
 export const MAX_LEVEL = 6
 
 /** Browser local-storage key used for the persisted collection. */
 export const STORAGE_KEY = "gf2-box-collection"
-
-/** Display metadata for a doll discovered in the `/dolls` asset directory. */
-export type Doll = {
-  name: string
-  image: string
-}
 
 /**
  * Collection state indexed by doll position.
@@ -20,28 +16,11 @@ export type Collection = {
   owned: boolean[]
 }
 
-// Discover all portrait images at build time and expose their resolved URLs.
-const imageModules = import.meta.glob<string>("/dolls/*.png", {
-  eager: true,
-  query: "?url",
-  import: "default",
-})
-
-/**
- * Alphabetically sorted doll metadata derived from `Avatar_*.png` filenames.
- *
- * The `Avatar_` prefix and `.png` extension are removed to create each name.
- */
-export const dolls: Doll[] = Object.entries(imageModules)
-  .map(([path, image]) => ({
-    name: path
-      .split("/")
-      .pop()!
-      .replace(/^Avatar_/, "")
-      .replace(/\.png$/i, ""),
-    image,
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name))
+/** Dolls in configured display order. */
+export const dolls: Doll[] = dollsCatalog.map((doll) => ({
+  ...doll,
+  image: doll.imagePath,
+}))
 
 /** Creates a collection with every doll unowned and at level zero. */
 export function emptyCollection(): Collection {
