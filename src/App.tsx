@@ -4,6 +4,7 @@ import { Link, Route, Routes, useSearchParams } from "react-router-dom"
 import { decodeCollection, dolls, emptyCollection, encodeCollection, STORAGE_KEY, type Collection } from "./collection"
 import { Button } from "./components/ui/button"
 import DollCard from "./DollCard"
+import { ariaText, text } from "./text"
 
 /**
  * Decodes a collection from an encoded share-link parameter.
@@ -39,9 +40,7 @@ function CollectionPage() {
     } catch {
       return {
         collection: emptyCollection(),
-        error: sharedState
-          ? "This share link contains invalid collection data."
-          : "Your saved collection could not be read.",
+        error: sharedState ? text.messages.invalidShareLink : text.messages.unreadableSavedCollection,
       }
     }
   })
@@ -87,10 +86,10 @@ function CollectionPage() {
     try {
       await navigator.clipboard.writeText(url.toString())
       setCopied(true)
-      setNotice("Share link copied to clipboard.")
+      setNotice(text.messages.shareLinkCopied)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      setNotice("Could not copy the link. Check your browser clipboard permissions.")
+      setNotice(text.messages.clipboardUnavailable)
     }
   }
 
@@ -98,9 +97,9 @@ function CollectionPage() {
   function saveCollection() {
     try {
       localStorage.setItem(STORAGE_KEY, encodeCollection(collection))
-      setNotice("Collection saved in this browser.")
+      setNotice(text.messages.collectionSaved)
     } catch {
-      setNotice("Could not save your collection. Check your browser storage settings.")
+      setNotice(text.messages.storageUnavailable)
     }
   }
 
@@ -109,28 +108,27 @@ function CollectionPage() {
       <header className="sticky top-0 z-10 border-b border-white/[0.07] bg-[#101318]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-7">
           <div className="flex items-center gap-2">
-            <Button variant="secondary" onClick={shareCollection} aria-label="Copy share link">
+            <Button variant="secondary" onClick={shareCollection} aria-label={ariaText.actions.share}>
               {copied ? <Check size={16} /> : <Share2 size={16} />}
-              <span className="hidden sm:inline">{copied ? "Copied" : "Share"}</span>
+              <span className="hidden sm:inline">{copied ? text.labels.copied : text.labels.share}</span>
             </Button>
-            <Button variant="secondary" onClick={saveCollection} aria-label="Save collection">
+            <Button variant="secondary" onClick={saveCollection} aria-label={ariaText.actions.save}>
               <Save size={16} />
-              <span className="hidden sm:inline">Save</span>
+              <span className="hidden sm:inline">{text.labels.save}</span>
             </Button>
           </div>
 
           <div className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-400">
             <span className="font-semibold text-zinc-100">{ownedCount}</span>
             <span className="mx-1.5 text-zinc-600">/</span>
-            {dolls.length} collected
+            {dolls.length} {text.labels.collected}
           </div>
 
-          <Link to="/" className="flex items-center gap-2.5 text-right" aria-label="Doll Index home">
+          <Link to="/" className="flex items-center gap-2.5 text-right" aria-label={ariaText.actions.home}>
             <span className="hidden text-right sm:block">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
-                Collection tracker
+                {text.webpage.title}
               </span>
-              <span className="block text-sm font-semibold tracking-wide text-zinc-100">DOLL INDEX</span>
             </span>
           </Link>
         </div>

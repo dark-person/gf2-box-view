@@ -1,5 +1,6 @@
 import { MAX_LEVEL, type Doll } from "./collection"
 import { Button } from "./components/ui/button"
+import { ariaText, text } from "./text"
 
 type DollCardProps = {
   /** Position of the doll in the collection array. */
@@ -48,13 +49,13 @@ function DollCard(props: Readonly<DollCardProps>) {
         <button
           type="button"
           className="absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300"
-          aria-label={`${owned ? "Mark" : "Add"} ${props.doll.name} as ${owned ? "not owned" : "owned"}`}
+          aria-label={`${owned ? ariaText.dollCard.markPrefix : ariaText.dollCard.addPrefix} ${props.doll.name} ${owned ? ariaText.dollCard.notOwnedSuffix : ariaText.dollCard.ownedSuffix}`}
           aria-pressed={owned}
           onClick={() => props.updateDoll(props.index, { owned: !owned })}
         />
         {owned && (
           <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-[#101318]/75 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-amber-200 backdrop-blur">
-            Owned
+            {text.labels.owned}
           </span>
         )}
       </div>
@@ -67,13 +68,15 @@ function DollCard(props: Readonly<DollCardProps>) {
             variant="ghost"
             size="control"
             className="shrink-0 rounded-md"
-            aria-label={`Decrease ${props.doll.name} level`}
+            aria-label={`${ariaText.dollCard.decreaseLevelPrefix} ${props.doll.name} ${ariaText.dollCard.levelSuffix}`}
             disabled={!owned || level === 0}
             onClick={() => props.updateDoll(props.index, { level: level - 1 })}>
             −
           </Button>
           <div className="flex min-w-0 flex-1 items-center justify-center">
-            <span className="text-sm tabular-nums text-zinc-300" aria-label={`${props.doll.name} level`}>
+            <span
+              className="text-sm tabular-nums text-zinc-300"
+              aria-label={`${props.doll.name} ${ariaText.dollCard.levelSuffix}`}>
               {level}
             </span>
           </div>
@@ -81,7 +84,7 @@ function DollCard(props: Readonly<DollCardProps>) {
             variant="ghost"
             size="control"
             className="shrink-0 rounded-md"
-            aria-label={`Increase ${props.doll.name} level`}
+            aria-label={`${ariaText.dollCard.increaseLevelPrefix} ${props.doll.name} ${ariaText.dollCard.levelSuffix}`}
             disabled={!owned || level === MAX_LEVEL}
             onClick={() => props.updateDoll(props.index, { level: level + 1 })}>
             +
