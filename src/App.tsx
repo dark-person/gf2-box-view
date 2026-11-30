@@ -119,6 +119,12 @@ function CollectionPage() {
             </Button>
           </div>
 
+          <div className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-400">
+            <span className="font-semibold text-zinc-100">{ownedCount}</span>
+            <span className="mx-1.5 text-zinc-600">/</span>
+            {dolls.length} collected
+          </div>
+
           <Link to="/" className="flex items-center gap-2.5 text-right" aria-label="Doll Index home">
             <span className="hidden text-right sm:block">
               <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
@@ -131,20 +137,6 @@ function CollectionPage() {
       </header>
 
       <section className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-7 sm:pt-11">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-300">
-              Tactical collection
-            </p>
-            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Your dolls</h1>
-          </div>
-          <div className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-sm text-zinc-400">
-            <span className="font-semibold text-zinc-100">{ownedCount}</span>
-            <span className="mx-1.5 text-zinc-600">/</span>
-            {dolls.length} collected
-          </div>
-        </div>
-
         {notice && <output className="mb-4 text-sm text-amber-200/90">{notice}</output>}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
